@@ -40,7 +40,8 @@ Criterio de éxito: en el explorador de archivos ves `app/`, `labs/` y `README.m
 
 ## Paso 0.4 — (Opcional hoy) Ejecutar la maqueta
 
-Solo si tienes Java 17. Abre una terminal en Bob (**Terminal → New Terminal**):
+Solo si tienes Java 17. Abre una terminal en Bob (**Terminal → New Terminal**); se abre en la carpeta
+`taller-bob`. Deja esta terminal solo para la aplicación:
 
 ```powershell
 java -version
@@ -52,6 +53,8 @@ Debe decir `17` (o superior). Luego:
 cd app
 .\mvnw.cmd spring-boot:run
 ```
+
+En macOS o Linux: `cd app` y luego `./mvnw spring-boot:run`.
 
 Cuando veas `Started CuentasAhorroApiApplication`, abre en el navegador:
 

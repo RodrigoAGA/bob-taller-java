@@ -25,6 +25,18 @@ código nuevo y, al final, le dejas a Bob las reglas del equipo para que las sig
 
 Antes de empezar, completa el [Lab 00](../lab-00-preparacion/README.md).
 
+### Cómo leer cada paso
+
+Cada paso empieza con una línea **📍** que dice dónde trabajar:
+
+- **Tarea nueva**: clic en `+` en el panel de Bob. **Misma tarea**: sigue en el chat donde estabas.
+- **Modo**: Ask, Plan o Agent, en el selector a la izquierda de la caja de chat. Revísalo *antes* de enviar.
+- Los prompts se pegan en la **caja de chat de Bob** (panel de la derecha). Solo lo que diga **Terminal**
+  va en la terminal (**Terminal → New Terminal**, que se abre en la carpeta `taller-bob`).
+
+Trabajas sobre **tu propia copia** del repositorio: nada de lo que hagas o deshagas afecta a los demás
+participantes ni al repositorio publicado.
+
 ---
 
 ## 01 · Conocer Bob (15 min)
@@ -58,7 +70,7 @@ Cuanto más preciso el `@`, menos contexto de más recibe Bob y más enfocada es
 
 ### 1.3 Primera tarea
 
-Selecciona el modo **Ask** y envía:
+📍 **Tarea nueva · Modo Ask**
 
 ```text
 Describe en 5 líneas qué es este proyecto, con qué tecnologías está hecho y cómo se ejecuta.
@@ -81,9 +93,9 @@ que no están.
 
 ## 02 · Entender un proyecto que no conoces (20 min)
 
-Modo **Ask** en todo el bloque.
-
 ### 2.1 Visión general con diagrama
+
+📍 **Tarea nueva · Modo Ask** (2.1, 2.2 y 2.3 van en esta misma tarea)
 
 ```text
 Eres un desarrollador senior que recibe este proyecto por primera vez.
@@ -99,6 +111,8 @@ un diagrama que se dibuja en el chat.
 
 ### 2.2 Seguir un caso de punta a punta
 
+📍 **Misma tarea · Modo Ask**
+
 ```text
 Explícame paso a paso qué pasa cuando un cliente hace un retiro con
 POST /api/cuentas/{numero}/retiros, desde que llega la petición hasta que se guarda en la base de datos.
@@ -112,6 +126,8 @@ Al final, muéstralo como un diagrama de secuencia en Mermaid.
 
 ### 2.3 Pregunta abierta
 
+📍 **Misma tarea · Modo Ask**
+
 Escribe tú una pregunta sobre el proyecto, por ejemplo: *"¿Qué pasa si retiro más de lo que tengo en
 la cuenta?"* o *"¿Qué pasa si la cuenta está inactiva?"*. Fíjate si Bob responde mirando el código o
 suponiendo.
@@ -121,9 +137,11 @@ suponiendo.
 ## 03 · Explicar código heredado (20 min)
 
 La clase `legacy/CalcIntLeg.java` "viene del sistema anterior". Ábrela: nombres de una letra, números
-mágicos y comentarios que quizás ya no dicen la verdad. Modo **Ask**.
+mágicos y comentarios que quizás ya no dicen la verdad.
 
 ### 3.1 Sacar las reglas de negocio
+
+📍 **Tarea nueva · Modo Ask** (3.1, 3.2 y 3.3 van en esta misma tarea)
 
 ```text
 Eres analista de negocio en una entidad financiera.
@@ -138,6 +156,8 @@ más de 4 retiros en el mes.
 
 ### 3.2 Encontrar inconsistencias
 
+📍 **Misma tarea · Modo Ask**
+
 ```text
 Revisa @/app/src/main/java/pe/demo/ahorros/legacy/CalcIntLeg.java como lo haría un auditor.
 Lista las inconsistencias entre lo que dicen los comentarios y lo que hace el código, y los riesgos de
@@ -150,10 +170,12 @@ que el dinero se maneja con `double`.
 
 ### 3.3 Preguntar sobre una selección
 
-1. En `CalcIntLeg.java`, selecciona el método `itf`.
-2. Clic derecho → opción de Bob para **agregar la selección al contexto** (o la bombilla que aparece al
-   lado).
-3. Pregunta:
+📍 **Misma tarea · Modo Ask** · editor de código
+
+1. Abre `app/src/main/java/pe/demo/ahorros/legacy/CalcIntLeg.java` y selecciona el método `itf` completo.
+2. Clic derecho sobre la selección → **Bob** → **Agregar al contexto de Bob**. En la caja de chat aparece
+   una referencia al archivo con los números de línea seleccionados.
+3. Escribe a continuación de esa referencia, en la misma caja de chat:
 
 ```text
 ¿Cuánto ITF cobra este método por un retiro de 100 soles, de 1 000 y de 10 000? Muestra el cálculo.
@@ -164,9 +186,11 @@ que el dinero se maneja con `double`.
 
 ## 04 · Documentar (15 min)
 
-Cambia al modo **Agent**. Ahora Bob sí va a modificar archivos.
+Ahora Bob sí va a modificar archivos.
 
 ### 4.1 Javadoc sin tocar la lógica
+
+📍 **Tarea nueva · Modo Agent** (4.1, 4.2 y 4.3 van en esta misma tarea)
 
 ```text
 Agrega Javadoc completo a @/app/src/main/java/pe/demo/ahorros/legacy/CalcIntLeg.java:
@@ -183,6 +207,8 @@ cambiaron comentarios.
 
 ### 4.2 Documentación de la API
 
+📍 **Misma tarea · Modo Agent**
+
 ```text
 Crea docs/API.md con la documentación de los endpoints de
 @/app/src/main/java/pe/demo/ahorros/controller/CuentaController.java:
@@ -195,8 +221,11 @@ ejemplos existen en `data.sql`.
 
 ### 4.3 Probar el rollback
 
+📍 **Misma tarea** · historial del chat
+
 Pasa el cursor sobre tu mensaje de 4.2 y usa el botón de **rollback**. Verifica que `docs/API.md`
-desapareció. Vuelve a enviar el prompt si quieres conservarlo.
+desapareció y que el Javadoc de 4.1 **sigue ahí**: el rollback vuelve al estado anterior a *ese* mensaje,
+no deshace todo.
 
 ---
 
@@ -214,18 +243,29 @@ Un buen prompt tiene cinco partes (guía oficial de IBM Bob):
 
 ### 5.1 Primero, el prompt vago
 
-Abre una **tarea nueva** (`+`), modo **Agent**, y envía:
+📍 **Tarea nueva · Modo Agent**
 
 ```text
 Agrega un endpoint de estado de cuenta.
 ```
 
-Mira qué decide Bob solo: ¿qué ruta eligió?, ¿qué devuelve?, ¿usó `double` o `BigDecimal`?, ¿filtró por
-fechas? Anota lo que no te gustó. Luego **haz rollback** de todo.
+Aprueba lo que proponga y mira qué decidió Bob solo. Antes de deshacerlo, en la **misma tarea** pide el
+resumen que vas a usar en 5.4:
+
+```text
+Sin modificar nada, resume en una tabla: ruta del endpoint, parámetros, tipo de dato de los montos,
+validaciones y errores que maneja, y archivos que creaste o modificaste.
+```
+
+Ahora haz **rollback** desde tu primer mensaje de esta tarea (*"Agrega un endpoint..."*): el código
+desaparece, pero el chat con la tabla queda en el historial de tareas.
+
+**Antes de seguir:** busca `estado` en todo el proyecto (`Ctrl + Shift + F`). No debe quedar ningún
+archivo ni método del endpoint de 5.1; si queda alguno, vuelve a hacer rollback.
 
 ### 5.2 Ahora, el prompt estructurado (Plan → Agent)
 
-Abre una **tarea nueva**, modo **Plan**, y envía:
+📍 **Tarea nueva · Modo Plan**
 
 ```text
 Eres un desarrollador Java senior en una entidad financiera.
@@ -246,22 +286,31 @@ pon la lógica en el service, no en el controller.
 Arma primero el plan con los archivos que vas a crear o modificar. No implementes hasta que lo apruebe.
 ```
 
-Revisa el plan. Si estás conforme, acepta pasar a **Agent** para implementarlo (o cambia el modo y pide
-*"Implementa el plan"*).
+Revisa el plan. Si estás conforme, acepta la sugerencia de Bob de pasar a **Agent**; si no aparece,
+cambia tú el selector a **Agent** (misma tarea) y escribe *"Implementa el plan"*.
 
 **Criterio de éxito:** se creó un DTO de respuesta con `BigDecimal`, la lógica está en `CuentaService` y
 el proyecto compila.
 
 ### 5.3 Verificar que compila y funciona
 
-Pídele a Bob:
+📍 **Misma tarea que 5.2 · Modo Agent** (solo si tienes Java 17; si no, salta a 5.4)
 
 ```text
 Compila el proyecto con Maven Wrapper desde la carpeta app (en Windows usa mvnw.cmd) y,
 si hay errores, corrígelos. No ejecutes la aplicación.
 ```
 
-Si tienes Java 17 y la aplicación corriendo (Lab 00, paso 0.4), prueba en el navegador:
+Bob propone el comando; léelo y apruébalo.
+
+Para probar el endpoint, la aplicación tiene que reiniciarse con el código nuevo. En la terminal donde la
+dejaste corriendo (Lab 00, paso 0.4): `Ctrl + C` y luego, en esa misma terminal (ya está en `app`):
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+Cuando diga `Started CuentasAhorroApiApplication`, abre en el navegador:
 
 ```
 http://localhost:8080/api/cuentas/001-0000102/estado-cuenta?desde=2026-01-01&hasta=2026-12-31
@@ -269,7 +318,15 @@ http://localhost:8080/api/cuentas/001-0000102/estado-cuenta?desde=2026-01-01&has
 
 ### 5.4 Compara
 
-Pon lado a lado el resultado de 5.1 y el de 5.2. ¿Qué parte del prompt evitó cada problema que anotaste?
+📍 **Misma tarea que 5.2 · Modo Ask**
+
+```text
+Sin modificar nada, resume en una tabla: ruta del endpoint, parámetros, tipo de dato de los montos,
+validaciones y errores que maneja, y archivos que creaste o modificaste.
+```
+
+Abre la tarea de 5.1 desde el historial de tareas y pon las dos tablas lado a lado. ¿Qué parte del prompt
+estructurado (rol, instrucción, contexto, ejemplo, pista) evitó cada diferencia?
 
 ---
 
@@ -280,7 +337,7 @@ le deja a Bob **una sola vez**, para todo el equipo.
 
 ### 6.1 `/init` y `AGENTS.md`
 
-Tarea nueva, modo **Agent**. Escribe:
+📍 **Tarea nueva · Modo Agent**
 
 ```text
 /init
@@ -293,6 +350,8 @@ empezar cada tarea. Ábrelo y revísalo.
 paquetes.
 
 ### 6.2 Una regla de proyecto
+
+📍 **Misma tarea · Modo Agent**
 
 ```text
 Crea el archivo .bob/rules/01-convenciones.md con estas reglas del equipo:
@@ -308,7 +367,7 @@ carpeta de usuario) se aplican a todos tus proyectos.
 
 ### 6.3 Comprobar la regla
 
-Tarea nueva, modo **Ask**:
+📍 **Tarea nueva · Modo Ask** (nueva, para que Bob parta solo con el `AGENTS.md` y la regla, sin lo conversado antes)
 
 ```text
 Sin modificar archivos: si te pidiera agregar un cobro de comisión de mantenimiento a las cuentas,
