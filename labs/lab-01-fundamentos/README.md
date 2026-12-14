@@ -27,7 +27,7 @@ Antes de empezar, completa el [Lab 00](../lab-00-preparacion/README.md).
 
 ### Cómo leer cada paso
 
-Cada paso empieza con una línea **📍** que dice dónde trabajar:
+Cada paso empieza con una línea **Dónde:** que dice dónde trabajar:
 
 - **Tarea nueva**: clic en `+` en el panel de Bob. **Misma tarea**: sigue en el chat donde estabas.
 - **Modo**: Ask, Plan o Agent, en el selector a la izquierda de la caja de chat. Revísalo *antes* de enviar.
@@ -70,7 +70,7 @@ Cuanto más preciso el `@`, menos contexto de más recibe Bob y más enfocada es
 
 ### 1.3 Primera tarea
 
-📍 **Tarea nueva · Modo Ask**
+**Dónde:** Tarea nueva · Modo Ask
 
 ```text
 Describe en 5 líneas qué es este proyecto, con qué tecnologías está hecho y cómo se ejecuta.
@@ -95,7 +95,7 @@ que no están.
 
 ### 2.1 Visión general con diagrama
 
-📍 **Tarea nueva · Modo Ask** (2.1, 2.2 y 2.3 van en esta misma tarea)
+**Dónde:** Tarea nueva · Modo Ask (2.1, 2.2 y 2.3 van en esta misma tarea)
 
 ```text
 Eres un desarrollador senior que recibe este proyecto por primera vez.
@@ -111,7 +111,7 @@ un diagrama que se dibuja en el chat.
 
 ### 2.2 Seguir un caso de punta a punta
 
-📍 **Misma tarea · Modo Ask**
+**Dónde:** Misma tarea · Modo Ask
 
 ```text
 Explícame paso a paso qué pasa cuando un cliente hace un retiro con
@@ -126,7 +126,7 @@ Al final, muéstralo como un diagrama de secuencia en Mermaid.
 
 ### 2.3 Pregunta abierta
 
-📍 **Misma tarea · Modo Ask**
+**Dónde:** Misma tarea · Modo Ask
 
 Escribe tú una pregunta sobre el proyecto, por ejemplo: *"¿Qué pasa si retiro más de lo que tengo en
 la cuenta?"* o *"¿Qué pasa si la cuenta está inactiva?"*. Fíjate si Bob responde mirando el código o
@@ -141,7 +141,7 @@ mágicos y comentarios que quizás ya no dicen la verdad.
 
 ### 3.1 Sacar las reglas de negocio
 
-📍 **Tarea nueva · Modo Ask** (3.1, 3.2 y 3.3 van en esta misma tarea)
+**Dónde:** Tarea nueva · Modo Ask (3.1, 3.2 y 3.3 van en esta misma tarea)
 
 ```text
 Eres analista de negocio en una entidad financiera.
@@ -156,7 +156,7 @@ más de 4 retiros en el mes.
 
 ### 3.2 Encontrar inconsistencias
 
-📍 **Misma tarea · Modo Ask**
+**Dónde:** Misma tarea · Modo Ask
 
 ```text
 Revisa @/app/src/main/java/pe/demo/ahorros/legacy/CalcIntLeg.java como lo haría un auditor.
@@ -170,7 +170,7 @@ que el dinero se maneja con `double`.
 
 ### 3.3 Preguntar sobre una selección
 
-📍 **Misma tarea · Modo Ask** · editor de código
+**Dónde:** Misma tarea · Modo Ask · editor de código
 
 1. Abre `app/src/main/java/pe/demo/ahorros/legacy/CalcIntLeg.java` y selecciona el método `itf` completo.
 2. Clic derecho sobre la selección → **Bob** → **Agregar al contexto de Bob**. En la caja de chat aparece
@@ -190,7 +190,7 @@ Ahora Bob sí va a modificar archivos.
 
 ### 4.1 Javadoc sin tocar la lógica
 
-📍 **Tarea nueva · Modo Agent** (4.1, 4.2 y 4.3 van en esta misma tarea)
+**Dónde:** Tarea nueva · Modo Agent (4.1, 4.2 y 4.3 van en esta misma tarea)
 
 ```text
 Agrega Javadoc completo a @/app/src/main/java/pe/demo/ahorros/legacy/CalcIntLeg.java:
@@ -207,7 +207,7 @@ cambiaron comentarios.
 
 ### 4.2 Documentación de la API
 
-📍 **Misma tarea · Modo Agent**
+**Dónde:** Misma tarea · Modo Agent
 
 ```text
 Crea docs/API.md con la documentación de los endpoints de
@@ -221,7 +221,7 @@ ejemplos existen en `data.sql`.
 
 ### 4.3 Probar el rollback
 
-📍 **Misma tarea** · historial del chat
+**Dónde:** Misma tarea · historial del chat
 
 Pasa el cursor sobre tu mensaje de 4.2 y usa el botón de **rollback**. Verifica que `docs/API.md`
 desapareció y que el Javadoc de 4.1 **sigue ahí**: el rollback vuelve al estado anterior a *ese* mensaje,
@@ -243,7 +243,7 @@ Un buen prompt tiene cinco partes (guía oficial de IBM Bob):
 
 ### 5.1 Primero, el prompt vago
 
-📍 **Tarea nueva · Modo Agent**
+**Dónde:** Tarea nueva · Modo Agent
 
 ```text
 Agrega un endpoint de estado de cuenta.
@@ -265,7 +265,7 @@ archivo ni método del endpoint de 5.1; si queda alguno, vuelve a hacer rollback
 
 ### 5.2 Ahora, el prompt estructurado (Plan → Agent)
 
-📍 **Tarea nueva · Modo Plan**
+**Dónde:** Tarea nueva · Modo Plan
 
 ```text
 Eres un desarrollador Java senior en una entidad financiera.
@@ -294,7 +294,7 @@ el proyecto compila.
 
 ### 5.3 Verificar que compila y funciona
 
-📍 **Misma tarea que 5.2 · Modo Agent** (solo si tienes Java 17; si no, salta a 5.4)
+**Dónde:** Misma tarea que 5.2 · Modo Agent (solo si tienes Java 17; si no, salta a 5.4)
 
 ```text
 Compila el proyecto con Maven Wrapper desde la carpeta app (en Windows usa mvnw.cmd) y,
@@ -318,7 +318,7 @@ http://localhost:8080/api/cuentas/001-0000102/estado-cuenta?desde=2026-01-01&has
 
 ### 5.4 Compara
 
-📍 **Misma tarea que 5.2 · Modo Ask**
+**Dónde:** Misma tarea que 5.2 · Modo Ask
 
 ```text
 Sin modificar nada, resume en una tabla: ruta del endpoint, parámetros, tipo de dato de los montos,
@@ -337,7 +337,7 @@ le deja a Bob **una sola vez**, para todo el equipo.
 
 ### 6.1 `/init` y `AGENTS.md`
 
-📍 **Tarea nueva · Modo Agent**
+**Dónde:** Tarea nueva · Modo Agent
 
 ```text
 /init
@@ -351,7 +351,7 @@ paquetes.
 
 ### 6.2 Una regla de proyecto
 
-📍 **Misma tarea · Modo Agent**
+**Dónde:** Misma tarea · Modo Agent
 
 ```text
 Crea el archivo .bob/rules/01-convenciones.md con estas reglas del equipo:
@@ -367,7 +367,7 @@ carpeta de usuario) se aplican a todos tus proyectos.
 
 ### 6.3 Comprobar la regla
 
-📍 **Tarea nueva · Modo Ask** (nueva, para que Bob parta solo con el `AGENTS.md` y la regla, sin lo conversado antes)
+**Dónde:** Tarea nueva · Modo Ask (nueva, para que Bob parta solo con el `AGENTS.md` y la regla, sin lo conversado antes)
 
 ```text
 Sin modificar archivos: si te pidiera agregar un cobro de comisión de mantenimiento a las cuentas,
