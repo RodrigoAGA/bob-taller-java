@@ -15,13 +15,18 @@ código nuevo y, al final, le dejas a Bob las reglas del equipo para que las sig
 
 | Bloque | Tiempo | Qué se ve |
 |---|---|---|
-| 01 · Conocer Bob | 15 min | Panel, modos, menciones con `@`, aprobaciones y rollback |
-| 02 · Entender un proyecto que no conoces | 20 min | Modo Ask, visión general, diagrama y flujo de un caso |
-| 03 · Explicar código heredado | 20 min | Reglas de negocio escondidas e inconsistencias |
-| 04 · Documentar | 15 min | Javadoc y documentación de la API, revisión del cambio |
-| 05 · Prompt engineering y generación de código | 30 min | Prompt vago vs. prompt estructurado, modo Plan → Agent |
-| 06 · Estandarizar a Bob | 15 min | `/init`, `AGENTS.md` y reglas de proyecto |
+| 00 · Preparación | 10 min | [Lab 00](../lab-00-preparacion/README.md): Bob abierto con el repositorio |
+| 01 · Conocer Bob | 10 min | Panel, modos, menciones con `@`, aprobaciones y rollback |
+| 02 · Entender un proyecto que no conoces | 15 min | Modo Ask, visión general, diagrama y flujo de un caso |
+| 03 · Explicar código heredado | 15 min | Reglas de negocio escondidas e inconsistencias |
+| 04 · Documentar | 10 min | Javadoc y documentación de la API, revisión del cambio |
+| 05 · Prompt engineering y generación de código | 25 min | Prompt vago vs. prompt estructurado, modo Plan → Agent |
+| 06 · Estandarizar a Bob | 10 min | `AGENTS.md` y reglas de proyecto |
 | Cierre | 5 min | Resumen y qué viene en la sesión 2 |
+| Consultas y soporte | 20 min | Resolver problemas y revisar resultados de los participantes |
+
+Los pasos marcados como **Demostración del instructor** los ves en la pantalla compartida; no hace falta
+que los repitas.
 
 Antes de empezar, completa el [Lab 00](../lab-00-preparacion/README.md).
 
@@ -39,7 +44,7 @@ participantes ni al repositorio publicado.
 
 ---
 
-## 01 · Conocer Bob (15 min)
+## 01 · Conocer Bob (10 min)
 
 ### 1.1 Los tres modos
 
@@ -91,7 +96,7 @@ que no están.
 
 ---
 
-## 02 · Entender un proyecto que no conoces (20 min)
+## 02 · Entender un proyecto que no conoces (15 min)
 
 ### 2.1 Visión general con diagrama
 
@@ -124,9 +129,9 @@ Al final, muéstralo como un diagrama de secuencia en Mermaid.
 **Criterio de éxito:** el flujo menciona el cálculo del ITF y los dos movimientos que se registran
 (`RET` e `ITF`).
 
-### 2.3 Pregunta abierta
+### 2.3 Pregunta abierta (demostración del instructor)
 
-**Dónde:** Misma tarea · Modo Ask
+**Dónde:** Misma tarea · Modo Ask · opcional para los participantes
 
 Escribe tú una pregunta sobre el proyecto, por ejemplo: *"¿Qué pasa si retiro más de lo que tengo en
 la cuenta?"* o *"¿Qué pasa si la cuenta está inactiva?"*. Fíjate si Bob responde mirando el código o
@@ -134,7 +139,7 @@ suponiendo.
 
 ---
 
-## 03 · Explicar código heredado (20 min)
+## 03 · Explicar código heredado (15 min)
 
 La clase `legacy/CalcIntLeg.java` "viene del sistema anterior". Ábrela: nombres de una letra, números
 mágicos y comentarios que quizás ya no dicen la verdad.
@@ -168,9 +173,9 @@ No modifiques nada.
 **Criterio de éxito:** Bob detecta, entre otros, que el comentario dice "base 365" y el código usa 360, y
 que el dinero se maneja con `double`.
 
-### 3.3 Preguntar sobre una selección
+### 3.3 Preguntar sobre una selección (demostración del instructor)
 
-**Dónde:** Misma tarea · Modo Ask · editor de código
+**Dónde:** Misma tarea · Modo Ask · editor de código · opcional para los participantes
 
 1. Abre `app/src/main/java/pe/demo/ahorros/legacy/CalcIntLeg.java` y selecciona el método `itf` completo.
 2. Clic derecho sobre la selección → **Bob** → **Agregar al contexto de Bob**. En la caja de chat aparece
@@ -184,13 +189,13 @@ que el dinero se maneja con `double`.
 
 ---
 
-## 04 · Documentar (15 min)
+## 04 · Documentar (10 min)
 
 Ahora Bob sí va a modificar archivos.
 
 ### 4.1 Javadoc sin tocar la lógica
 
-**Dónde:** Tarea nueva · Modo Agent (4.1, 4.2 y 4.3 van en esta misma tarea)
+**Dónde:** Tarea nueva · Modo Agent (4.1 y 4.2 van en esta misma tarea)
 
 ```text
 Agrega Javadoc completo a @/app/src/main/java/pe/demo/ahorros/legacy/CalcIntLeg.java:
@@ -219,17 +224,9 @@ Invoke-RestMethod de PowerShell. Usa los datos de @/app/src/main/resources/data.
 **Criterio de éxito:** `docs/API.md` existe, tiene los 8 endpoints y los números de cuenta de los
 ejemplos existen en `data.sql`.
 
-### 4.3 Probar el rollback
-
-**Dónde:** Misma tarea · historial del chat
-
-Pasa el cursor sobre tu mensaje de 4.2 y usa el botón de **rollback**. Verifica que `docs/API.md`
-desapareció y que el Javadoc de 4.1 **sigue ahí**: el rollback vuelve al estado anterior a *ese* mensaje,
-no deshace todo.
-
 ---
 
-## 05 · Prompt engineering y generación de código (30 min)
+## 05 · Prompt engineering y generación de código (25 min)
 
 Un buen prompt tiene cinco partes (guía oficial de IBM Bob):
 
@@ -292,7 +289,7 @@ cambia tú el selector a **Agent** (misma tarea) y escribe *"Implementa el plan"
 **Criterio de éxito:** se creó un DTO de respuesta con `BigDecimal`, la lógica está en `CuentaService` y
 el proyecto compila.
 
-### 5.3 Verificar que compila y funciona
+### 5.3 Verificar que compila y funciona (opcional)
 
 **Dónde:** Misma tarea que 5.2 · Modo Agent (solo si tienes Java 17; si no, salta a 5.4)
 
@@ -330,14 +327,14 @@ estructurado (rol, instrucción, contexto, ejemplo, pista) evitó cada diferenci
 
 ---
 
-## 06 · Estandarizar a Bob (15 min)
+## 06 · Estandarizar a Bob (10 min)
 
 Hasta ahora repetiste en cada prompt "usa BigDecimal", "no toques la clase legacy", "en español". Eso se
 le deja a Bob **una sola vez**, para todo el equipo.
 
-### 6.1 `/init` y `AGENTS.md`
+### 6.1 `/init` y `AGENTS.md` (demostración del instructor)
 
-**Dónde:** Tarea nueva · Modo Agent
+**Dónde:** Tarea nueva · Modo Agent · opcional para los participantes
 
 ```text
 /init
@@ -351,7 +348,7 @@ paquetes.
 
 ### 6.2 Una regla de proyecto
 
-**Dónde:** Misma tarea · Modo Agent
+**Dónde:** Tarea nueva · Modo Agent
 
 ```text
 Crea el archivo .bob/rules/01-convenciones.md con estas reglas del equipo:
@@ -367,7 +364,7 @@ carpeta de usuario) se aplican a todos tus proyectos.
 
 ### 6.3 Comprobar la regla
 
-**Dónde:** Tarea nueva · Modo Ask (nueva, para que Bob parta solo con el `AGENTS.md` y la regla, sin lo conversado antes)
+**Dónde:** Tarea nueva · Modo Ask (nueva, para que Bob parta solo con la regla, sin lo conversado antes)
 
 ```text
 Sin modificar archivos: si te pidiera agregar un cobro de comisión de mantenimiento a las cuentas,
@@ -384,9 +381,10 @@ sin que se lo digas en el prompt.
 - [ ] Usaste los tres modos y sabes cuándo conviene cada uno.
 - [ ] Le diste contexto preciso a Bob con `@`.
 - [ ] Entendiste un proyecto y una clase heredada sin leerlos línea por línea.
-- [ ] Documentaste código revisando el diff antes de aceptarlo, y probaste el rollback.
+- [ ] Documentaste código revisando el diff antes de aceptarlo.
 - [ ] Generaste un endpoint nuevo con un prompt estructurado, pasando por el modo Plan.
-- [ ] Dejaste las reglas del equipo en `AGENTS.md` y `.bob/rules/`.
+- [ ] Usaste el rollback para deshacer un cambio que no te convenció.
+- [ ] Dejaste las reglas del equipo en `.bob/rules/`.
 
 ## Buenas prácticas de consumo
 

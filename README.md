@@ -23,6 +23,22 @@ datos reales de la institución.
 
 ### La maqueta en 1 minuto
 
+![Pantalla de resumen](docs/img/pantalla-resumen.png)
+
+![Detalle de una cuenta](docs/img/pantalla-detalle-cuenta.png)
+
+```mermaid
+flowchart LR
+    U[Navegador] -->|"HTTP · localhost:8080"| W["Interfaz web<br/>resources/static"]
+    W -->|"REST /api/cuentas"| C[CuentaController]
+    C --> S[CuentaService]
+    C --> D["ReporteCuentasDao<br/>(JDBC)"]
+    S --> L["CalcIntLeg<br/>(legacy)"]
+    S --> R["CuentaRepository<br/>MovimientoRepository<br/>(Spring Data JPA)"]
+    R --> H[("H2 en memoria<br/>data.sql")]
+    D --> H
+```
+
 | Clase | Qué hace |
 |---|---|
 | `controller/CuentaController` | Endpoints `/api/cuentas` (consulta, movimientos, depósitos, retiros, interés del mes, búsqueda y reporte). |
