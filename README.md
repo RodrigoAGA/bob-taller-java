@@ -1,0 +1,60 @@
+# Taller IBM Bob para Java
+
+Material del taller de **IBM Bob** para los equipos de Desarrollo, QA y DevOps. El taller trabaja sobre
+una maqueta propia, la **API de Cuentas de Ahorro** (`app/`): una aplicación Java Spring Boot pequeña,
+con datos ficticios y algunas fallas puestas a propósito para que Bob las encuentre. No usa código ni
+datos reales de la institución.
+
+## Agenda
+
+| Sesión | Tema | Lab |
+|---|---|---|
+| 1 | **Fundamentos:** entorno de Bob, explicar, documentar y generar código, prompt engineering | [Lab 00](labs/lab-00-preparacion/README.md) · [Lab 01](labs/lab-01-fundamentos/README.md) |
+| 2 | **Refactorización y traducción** + taller sobre la maqueta | Se publica antes de la sesión |
+| 3 | **QA:** casos de prueba, pruebas unitarias y de API con JUnit | Se publica antes de la sesión |
+| 4 | **DevOps:** delegación, Git y *pull requests*, pipeline básico y gobierno del consumo + evaluación | Se publica antes de la sesión |
+
+## Estructura del repositorio
+
+| Carpeta | Contenido |
+|---|---|
+| `app/` | Maqueta: API REST de cuentas de ahorro (Java 17, Spring Boot 3, H2 en memoria, Maven Wrapper). |
+| `labs/` | Guías paso a paso de cada sesión, con los prompts listos para copiar. |
+
+### La maqueta en 1 minuto
+
+| Clase | Qué hace |
+|---|---|
+| `controller/CuentaController` | Endpoints `/api/cuentas` (consulta, movimientos, depósitos, retiros, interés del mes, búsqueda y reporte). |
+| `service/CuentaService` | Reglas de depósito, retiro con ITF e interés del mes. |
+| `legacy/CalcIntLeg` | Cálculo de intereses "heredado del sistema anterior": nombres crípticos, números mágicos y sin documentar. |
+| `repository/` | Acceso a datos con Spring Data JPA y una consulta con JDBC. |
+| `resources/data.sql` | 6 cuentas de prueba (ahorro simple `AHO`, ahorro programado `AHP` y CTS). |
+
+## Requisitos
+
+- **IBM Bob IDE** instalado, con sesión iniciada y el asiento asignado (ver el manual de acceso).
+- **Git** (opcional: también se puede descargar el ZIP).
+- **Java 17** (JDK). No hace falta instalar Maven: viene Maven Wrapper (`mvnw`).
+
+## Cómo ejecutar la maqueta
+
+Abrir la carpeta raíz del repositorio en Bob (**File → Open Folder**).
+
+```powershell
+# Windows (PowerShell), desde la raíz del repositorio
+cd app
+.\mvnw.cmd spring-boot:run
+```
+
+```bash
+# Linux / macOS
+cd app
+./mvnw spring-boot:run
+```
+
+La API queda en `http://localhost:8080/api/cuentas`. La consola de la base H2 está en
+`http://localhost:8080/h2-console` (JDBC URL `jdbc:h2:mem:ahorros`, usuario `sa`, sin clave).
+
+> La primera ejecución descarga Maven y las dependencias desde internet. Si la red bloquea la descarga,
+> avisa al instructor: los labs de la sesión 1 se pueden hacer sin ejecutar la aplicación.
