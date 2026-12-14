@@ -10,7 +10,7 @@ datos reales de la institución.
 | Sesión | Tema | Lab |
 |---|---|---|
 | 1 | **Fundamentos:** entorno de Bob, explicar, documentar y generar código, prompt engineering | [Lab 00](labs/lab-00-preparacion/README.md) · [Lab 01](labs/lab-01-fundamentos/README.md) |
-| 2 | **Refactorización y traducción** + taller sobre la maqueta | Se publica antes de la sesión |
+| 2 | **Refactorización y traducción:** pruebas de caracterización, refactorizar código heredado, corregir la maqueta y traducir VB6 a Java | [Lab 02](labs/lab-02-refactorizacion/README.md) |
 | 3 | **QA:** casos de prueba, pruebas unitarias y de API con JUnit | Se publica antes de la sesión |
 | 4 | **DevOps:** delegación, Git y *pull requests*, pipeline básico y gobierno del consumo + evaluación | Se publica antes de la sesión |
 
@@ -18,8 +18,9 @@ datos reales de la institución.
 
 | Carpeta | Contenido |
 |---|---|
-| `app/` | Maqueta: aplicación de cuentas de ahorro con API REST e interfaz web (Java 17, Spring Boot 3, H2 en memoria, Maven Wrapper). |
+| `app/` | Maqueta: aplicación de cuentas de ahorro con API REST e interfaz web (Java 17, Spring Boot 4, H2 en memoria, Maven Wrapper). |
 | `labs/` | Guías paso a paso de cada sesión, con los prompts listos para copiar. |
+| `legacy-vb/` | Módulo de Visual Basic 6 del "sistema anterior", para el ejercicio de traducción de la sesión 2. |
 
 ### La maqueta en 1 minuto
 

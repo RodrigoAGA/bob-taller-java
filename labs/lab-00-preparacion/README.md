@@ -38,9 +38,9 @@ Si Bob pregunta si confías en los autores de la carpeta, responde que sí: es l
 
 Criterio de éxito: en el explorador de archivos ves `app/`, `labs/` y `README.md`.
 
-## Paso 0.4 — (Opcional hoy) Ejecutar la maqueta
+## Paso 0.4 — Ejecutar la maqueta
 
-Solo si tienes Java 17. Abre una terminal en Bob (**Terminal → New Terminal**); se abre en la carpeta
+Opcional en la sesión 1; **obligatorio desde la sesión 2**. Necesitas Java 17. Abre una terminal en Bob (**Terminal → New Terminal**); se abre en la carpeta
 `taller-bob`. Deja esta terminal solo para la aplicación:
 
 ```powershell
@@ -64,6 +64,14 @@ http://localhost:8080
 
 Debes ver la pantalla **Resumen** con el saldo total y la tabla de 6 cuentas. Haz clic en una cuenta para
 ver su detalle y sus movimientos. Para detener la aplicación: `Ctrl + C` en la terminal.
+
+> **Si el puerto 8080 está ocupado** (error `Port 8080 was already in use`), levántala en el 8081:
+>
+> ```powershell
+> .\mvnw.cmd spring-boot:run "-Dspring-boot.run.arguments=--server.port=8081"
+> ```
+>
+> y usa `http://localhost:8081` en todos los labs.
 
 > La primera vez descarga Maven y las librerías desde internet. Si falla por la red, no te preocupes:
 > todo el Lab 01 se puede hacer sin ejecutar la aplicación.
