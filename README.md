@@ -18,7 +18,7 @@ datos reales de la institución.
 
 | Carpeta | Contenido |
 |---|---|
-| `app/` | Maqueta: API REST de cuentas de ahorro (Java 17, Spring Boot 3, H2 en memoria, Maven Wrapper). |
+| `app/` | Maqueta: aplicación de cuentas de ahorro con API REST e interfaz web (Java 17, Spring Boot 3, H2 en memoria, Maven Wrapper). |
 | `labs/` | Guías paso a paso de cada sesión, con los prompts listos para copiar. |
 
 ### La maqueta en 1 minuto
@@ -29,6 +29,7 @@ datos reales de la institución.
 | `service/CuentaService` | Reglas de depósito, retiro con ITF e interés del mes. |
 | `legacy/CalcIntLeg` | Cálculo de intereses "heredado del sistema anterior": nombres crípticos, números mágicos y sin documentar. |
 | `repository/` | Acceso a datos con Spring Data JPA y una consulta con JDBC. |
+| `resources/static/` | Interfaz web: resumen de saldos, búsqueda de cuentas y detalle con depósitos, retiros y movimientos. |
 | `resources/data.sql` | 6 cuentas de prueba (ahorro simple `AHO`, ahorro programado `AHP` y CTS). |
 
 ## Requisitos
@@ -53,7 +54,7 @@ cd app
 ./mvnw spring-boot:run
 ```
 
-La API queda en `http://localhost:8080/api/cuentas`. La consola de la base H2 está en
+La interfaz web queda en `http://localhost:8080` y la API en `http://localhost:8080/api/cuentas`. La consola de la base H2 está en
 `http://localhost:8080/h2-console` (JDBC URL `jdbc:h2:mem:ahorros`, usuario `sa`, sin clave).
 
 > La primera ejecución descarga Maven y las dependencias desde internet. Si la red bloquea la descarga,

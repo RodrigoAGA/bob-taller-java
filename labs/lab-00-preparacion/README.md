@@ -59,10 +59,11 @@ En macOS o Linux: `cd app` y luego `./mvnw spring-boot:run`.
 Cuando veas `Started CuentasAhorroApiApplication`, abre en el navegador:
 
 ```
-http://localhost:8080/api/cuentas
+http://localhost:8080
 ```
 
-Debes ver una lista con 6 cuentas en JSON. Para detener la aplicación: `Ctrl + C` en la terminal.
+Debes ver la pantalla **Resumen** con el saldo total y la tabla de 6 cuentas. Haz clic en una cuenta para
+ver su detalle y sus movimientos. Para detener la aplicación: `Ctrl + C` en la terminal.
 
 > La primera vez descarga Maven y las librerías desde internet. Si falla por la red, no te preocupes:
 > todo el Lab 01 se puede hacer sin ejecutar la aplicación.
