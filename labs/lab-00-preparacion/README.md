@@ -20,15 +20,15 @@ Dejar Bob listo, con la maqueta abierta, antes de empezar el Lab 01. Toma aprox.
 
 ## Paso 0.2 — Obtener el repositorio
 
-**Opción A, con Git** (si tienes acceso al repositorio):
+**Opción A, con Git:**
 
 ```powershell
 cd $HOME
-git clone <URL_DEL_REPOSITORIO_QUE_COMPARTE_EL_INSTRUCTOR> taller-bob
+git clone https://github.com/RodrigoAGA/bob-taller-java.git taller-bob
 ```
 
-**Opción B, con el ZIP** que el instructor comparte en el chat de Teams: descárgalo y descomprímelo en
-tu carpeta de usuario, por ejemplo `C:\Users\<tu_usuario>\taller-bob`.
+**Opción B, sin Git:** en `https://github.com/RodrigoAGA/bob-taller-java`, botón **Code → Download ZIP**,
+y descomprímelo en tu carpeta de usuario como `C:\Users\<tu_usuario>\taller-bob`.
 
 ## Paso 0.3 — Abrir la carpeta en Bob
 
