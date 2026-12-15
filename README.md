@@ -11,7 +11,7 @@ datos reales de la institución.
 |---|---|---|
 | 1 | **Fundamentos:** entorno de Bob, explicar, documentar y generar código, prompt engineering | [Lab 00](labs/lab-00-preparacion/README.md) · [Lab 01](labs/lab-01-fundamentos/README.md) |
 | 2 | **Refactorización y traducción:** pruebas de caracterización, refactorizar código heredado, corregir la maqueta y traducir VB6 a Java | [Lab 02](labs/lab-02-refactorizacion/README.md) |
-| 3 | **QA:** casos de prueba, pruebas unitarias y de API con JUnit | Se publica antes de la sesión |
+| 3 | **QA:** casos de prueba, pruebas de API con JUnit, revisión de seguridad, `/review`, skills y cobertura | [Lab 03](labs/lab-03-qa/README.md) |
 | 4 | **DevOps:** delegación, Git y *pull requests*, pipeline básico y gobierno del consumo + evaluación | Se publica antes de la sesión |
 
 ## Estructura del repositorio
@@ -52,8 +52,8 @@ flowchart LR
 ## Requisitos
 
 - **IBM Bob IDE** instalado, con sesión iniciada y el asiento asignado (ver el manual de acceso).
-- **Git** (opcional: también se puede descargar el ZIP).
-- **Java 17** (JDK). No hace falta instalar Maven: viene Maven Wrapper (`mvnw`).
+- **Git**: necesario desde el Lab 03, que trabaja con ramas (`master`, `develop` y `feature/`).
+- **Java 17 o 21** (JDK). No hace falta instalar Maven: viene Maven Wrapper (`mvnw`).
 
 ## Cómo ejecutar la maqueta
 
@@ -74,5 +74,6 @@ cd app
 La interfaz web queda en `http://localhost:8080` y la API en `http://localhost:8080/api/cuentas`. La consola de la base H2 está en
 `http://localhost:8080/h2-console` (JDBC URL `jdbc:h2:mem:ahorros`, usuario `sa`, sin clave).
 
-> La primera ejecución descarga Maven y las dependencias desde internet. Si la red bloquea la descarga,
-> avisa al instructor: los labs de la sesión 1 se pueden hacer sin ejecutar la aplicación.
+> La primera ejecución descarga Maven y las dependencias. Si tu red no tiene salida directa a internet,
+> Maven tiene que salir por el proxy configurado en tu `settings.xml`: la regla `.bob/rules/03-maven-red.md`
+> le explica a Bob cómo manejarlo. Si aun así falla, avisa al instructor.
