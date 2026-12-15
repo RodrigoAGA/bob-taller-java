@@ -19,9 +19,8 @@ de Visual Basic 6 del sistema anterior.
 | 02 · Refactorizar `CalcIntLeg` | 25 min | Legibilidad primero, decisiones de negocio después, siempre con las pruebas en verde |
 | 03 · Corregir los retiros de la maqueta | 15 min | Validaciones y errores claros, probados en la interfaz web |
 | 04 · Traducir Visual Basic 6 a Java | 25 min | Entender, planificar y traducir respetando el comportamiento original |
-| 05 · Paquete de Java Modernization | 5 min | Demostración de un workflow del paquete |
 | Cierre | 5 min | Resumen y qué viene en la sesión 3 |
-| Consultas y soporte | 20 min | Resolver problemas y revisar resultados de los participantes |
+| Consultas y soporte | 25 min | Resolver problemas y revisar resultados de los participantes |
 
 Los pasos marcados como **Demostración del instructor** los ves en la pantalla compartida.
 
@@ -41,7 +40,8 @@ cd $HOME\taller-bob
 git pull
 ```
 
-Debe aparecer la carpeta `labs/lab-02-refactorizacion` y la carpeta `legacy-vb`.
+Debe aparecer la carpeta `labs/lab-02-refactorizacion`, la carpeta `legacy-vb` y el archivo
+`.bob/rules/02-pruebas.md`.
 
 > **Si `git pull` falla** porque tienes cambios del Lab 01: guarda tus cambios con
 > `git stash` y vuelve a ejecutar `git pull`. Si descargaste el ZIP, vuelve a descargarlo en una carpeta
@@ -54,6 +54,9 @@ créalo con el prompt del paso 6.2 del [Lab 01](../lab-01-fundamentos/README.md#
 
 Hoy esa regla va a trabajar sola: como pide confirmación antes de tocar `legacy`, Bob te va a preguntar
 antes de modificar `CalcIntLeg`. Es lo esperado: confírmalo cuando el lab lo indique.
+
+Con el `git pull` llega también `.bob/rules/02-pruebas.md`: le indica a Bob que las pruebas del proyecto
+usan JUnit 6. Si descargaste el ZIP, ya viene incluido.
 
 ### 0.3 La maqueta corriendo
 
@@ -305,17 +308,6 @@ a Bob que lo corrija y vuelve a ejecutar.
 
 ---
 
-## 05 · Paquete de Java Modernization (5 min, demostración del instructor)
-
-El paquete agrega workflows preparados por IBM: en lugar de escribir el prompt, Bob te hace las preguntas.
-El instructor muestra el inicio del workflow **Java Upgrade** sobre la maqueta (Java 17 a una versión
-más nueva) hasta el plan, sin aplicarlo.
-
-Si tu cuenta tiene el paquete, lo encuentras en la configuración de Bob (ícono de engranaje). Lo usamos
-más en las sesiones 3 y 4.
-
----
-
 ## Al completar el lab
 
 - [ ] Fijaste el comportamiento actual con pruebas antes de refactorizar.
@@ -334,4 +326,5 @@ más en las sesiones 3 y 4.
 ## Próxima sesión
 
 **QA:** casos de prueba, pruebas unitarias y de API con JUnit, y la falla de seguridad que todavía tiene la
-búsqueda por titular.
+búsqueda por titular. También veremos el paquete de Java Modernization de Bob, que trae workflows
+preparados para pruebas unitarias y revisión de vulnerabilidades.
