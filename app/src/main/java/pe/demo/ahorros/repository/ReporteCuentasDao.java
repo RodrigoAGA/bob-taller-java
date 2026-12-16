@@ -19,8 +19,8 @@ public class ReporteCuentasDao {
     }
 
     public List<Map<String, Object>> buscarPorTitular(String titular) {
-        String sql = "SELECT NUMERO, TITULAR, TIPO, SALDO FROM CUENTA WHERE TITULAR LIKE '%" + titular + "%'";
-        return jdbc.queryForList(sql);
+        String sql = "SELECT NUMERO, TITULAR, TIPO, SALDO FROM CUENTA WHERE TITULAR LIKE ?";
+        return jdbc.queryForList(sql, "%" + titular + "%");
     }
 
     public List<Map<String, Object>> saldosPorTipo() {
