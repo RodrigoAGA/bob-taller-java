@@ -39,7 +39,11 @@ public class CuentaController {
 
     @PostMapping("/{numero}/depositos")
     public Cuenta depositar(@PathVariable String numero, @RequestBody Map<String, Double> body) {
-        return service.depositar(numero, body.get("monto"));
+        Double monto = body.get("monto");
+        if (monto == null || monto <= 0) {
+            throw new IllegalStateException("El monto debe ser un número mayor a cero");
+        }
+        return service.depositar(numero, monto);
     }
 
     @PostMapping("/{numero}/retiros")
