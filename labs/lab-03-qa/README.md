@@ -240,6 +240,10 @@ git commit -m "Validaciones de retiros: pasan las pruebas de API"
 
 > **Desafío:** reinicia la maqueta y repite en `http://localhost:8080` el retiro de 500 de la cuenta
 > **001-0000104** (inactiva). Ahora se rechaza.
+>
+> **Ojo:** la maqueta que ya estaba corriendo no toma los cambios de código. Detenla (`Ctrl+C` en su
+> terminal) y vuelve a lanzarla con el comando del Lab 00; si no, en la interfaz verás el comportamiento
+> anterior aunque las pruebas ya pasen.
 
 ---
 
@@ -255,6 +259,11 @@ una primera revisión antes, para que la persona que revisa reciba un cambio má
 1. Escribe `/review` en el chat (o abre el panel de revisión).
 2. En el desplegable de ramas, elige **`develop`** para comparar contra tu rama actual.
 3. Haz clic en **Iniciar revisión**.
+
+> **No hace falta GitHub ni publicar la rama:** `/review` compara ramas locales. Si el panel de Git
+> (Control de código fuente) te ofrece **Publish Branch** o iniciar sesión en GitHub, ignóralo y
+> vuelve al panel de revisión de Bob. GitHub solo se pide para validar contra un *issue*, que aquí no
+> usamos.
 
 Bob revisa las diferencias entre `develop` y `feature/pruebas-retiros` y muestra lo que encuentre en el
 panel **Bob Findings**. La revisión corre sola, sin pedirte aprobaciones.
@@ -331,6 +340,8 @@ todas las pruebas del proyecto.
 **Criterio de éxito:** antes de la corrección, la búsqueda con la inyección devuelve 6 cuentas y la de
 `O'Brien` da error. Después, las 3 pruebas de búsqueda pasan, junto con todas las demás.
 
+> Para verlo también en la interfaz, reinicia la maqueta (`Ctrl+C` y el comando del Lab 00).
+
 Integra la rama:
 
 ```powershell
@@ -377,6 +388,9 @@ Las instrucciones son nuestro estándar:
 **Criterio de éxito:** existe `.bob/skills/pruebas-api/SKILL.md` y el skill aparece en la pestaña
 **Skills** de la configuración de Bob.
 
+> **Antes del 6.2, cierra Bob y vuelve a abrirlo.** Un skill recién creado no queda disponible en la
+> misma sesión de Bob. Tus tareas y la carpeta se conservan al reabrir.
+
 ### 6.2 Usarlo
 
 **Dónde:** Tarea nueva · Modo Agent
@@ -388,6 +402,10 @@ Criterios: devuelve el interés del mes de una cuenta existente; si la cuenta no
 
 **Criterio de éxito:** Bob te pide permiso para activar el skill **pruebas-api** y empieza por la tabla
 de casos, sin que se lo pidas. Puedes detener la tarea después de ver la tabla.
+
+> **Revisa que de verdad use el skill.** Si Bob responde que el skill no está disponible y escribe la
+> prueba igual, no lo usó: detén la tarea, reinicia Bob y repite el prompt en una tarea nueva. Si quieres
+> que nunca siga sin el skill, agrégalo como regla en `.bob/rules/`.
 
 > **Para usarlo en todos tus proyectos:** copia la carpeta `pruebas-api` a `%USERPROFILE%\.bob\skills\`.
 > Si existe uno con el mismo nombre en el proyecto, gana el del proyecto. Y como el skill del proyecto
@@ -417,6 +435,8 @@ customModes:
       - skill
       - todo
 ```
+
+Guarda el archivo y **reinicia Bob**: el modo nuevo aparece recién al volver a abrirlo.
 
 **Criterio de éxito:** el modo **QA** aparece en el selector de modos. Si en ese modo le pides a Bob que
 corrija `CuentaService`, no puede editarlo y te lo dice.
