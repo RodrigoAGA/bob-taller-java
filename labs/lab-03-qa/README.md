@@ -47,8 +47,8 @@ Descomprime el ZIP del taller de hoy en una carpeta **nueva**, por ejemplo `tall
 Bob (**File → Open Folder**). Hoy partimos del material base: los cambios que hiciste en el Lab 02 se
 quedan en tu carpeta anterior.
 
-**Criterio de éxito:** en el explorador de Bob ves `labs/lab-03-qa`, `.bob/rules/03-maven-red.md` y el
-archivo `.bobignore`.
+**Criterio de éxito:** en el explorador de Bob ves `labs/lab-03-qa`, las reglas de `.bob/rules/` (de la
+`00` a la `03`) y el archivo `.bobignore`.
 
 ### 0.2 Git con ramas, como en su flujo de trabajo
 
@@ -80,6 +80,11 @@ de repositorios: lo que hacemos aquí con ramas locales es lo mismo que harías 
 
 Abre la carpeta `.bob/rules/`:
 
+- `00-idioma.md` (**nueva**): Bob responde siempre en español (chat, planes, resúmenes y mensajes de
+  commit), aunque el código o los errores estén en inglés.
+- `01-convenciones.md`: las reglas del equipo que creaste en el Lab 01, ya incluidas en el material. Suma
+  una línea: al traducir código legacy se conserva el redondeo del original (el `Round` bancario de VB6
+  del Lab 02).
 - `02-pruebas.md`: cómo escribir y ejecutar las pruebas del proyecto. Hoy suma lo de las pruebas de API.
 - `03-maven-red.md` (**nueva**): le explica a Bob que en una red sin salida directa a internet, Maven
   descarga a través del proxy configurado en tu `settings.xml`, y qué hacer si una descarga falla en vez
