@@ -1,0 +1,15 @@
+# Archivos que Bob no lee ni modifica (misma sintaxis que .gitignore)
+
+# Resultados de compilación (el reporte de cobertura de target/site/jacoco sí queda visible)
+**/target/classes/
+**/target/test-classes/
+**/target/*.jar
+*.log
+
+# Secretos y credenciales (no deberían estar en un repositorio)
+.env
+*.env
+*.pem
+*.key
+*.p12
+*.jks
