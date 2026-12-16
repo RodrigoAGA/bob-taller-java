@@ -9,6 +9,7 @@ import pe.demo.ahorros.service.CuentaService;
 import java.util.List;
 import java.util.Map;
 
+
 @RestController
 @RequestMapping("/api/cuentas")
 public class CuentaController {
@@ -43,7 +44,11 @@ public class CuentaController {
 
     @PostMapping("/{numero}/retiros")
     public Cuenta retirar(@PathVariable String numero, @RequestBody Map<String, Double> body) {
-        return service.retirar(numero, body.get("monto"));
+        Double monto = body.get("monto");
+        if (monto == null || monto <= 0) {
+            throw new IllegalStateException("El monto debe ser un número mayor a cero");
+        }
+        return service.retirar(numero, monto);
     }
 
     @GetMapping("/{numero}/interes-mes")
