@@ -77,6 +77,25 @@ git commit -m "Avance de la sesion 3"
 > reinicia Bob (**Developer: Reload Window** en la paleta de comandos): los skills y modos nuevos se
 > cargan al iniciar.
 
+### 0.3 Prueba rápida de Maven (2 min)
+
+Hoy y en la evaluación vas a ejecutar las pruebas. Confirma ahora que Maven funciona en tu equipo, no al
+final.
+
+**Dónde:** Terminal
+
+```powershell
+cd app
+.\mvnw.cmd test
+cd ..
+```
+
+**Criterio de éxito:** `BUILD SUCCESS`. **Si se queda descargando o da `Connect timed out`, avisa al
+instructor ahora:** es la salida a internet de tu red. Maven tiene que usar el proxy (Nexus) de tu
+`settings.xml`; la regla `.bob/rules/03-maven-red.md` le explica a Bob cómo revisarlo. Si falla solo por
+el plugin de JaCoCo (`jacoco-maven-plugin`), tu Nexus no lo tiene: quita ese plugin del `app/pom.xml`
+y vuelve a ejecutar.
+
 ---
 
 ## 01 · Revisar e integrar la rama de ayer (10 min)
