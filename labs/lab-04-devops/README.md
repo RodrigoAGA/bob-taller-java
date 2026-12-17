@@ -1,4 +1,4 @@
-# Lab 04 — DevOps: integrar, delegar y gobernar el uso de Bob
+# Lab 04 — Delegar, integrar y escalar: Bob en el equipo
 
 **Sesión 4 · 2 horas (incluye la evaluación práctica)**
 
@@ -10,11 +10,15 @@ En tres sesiones, la API de Cuentas de Ahorro pasó por todo el ciclo de un desa
 | 2 · Cambiar con seguridad | Red de pruebas de caracterización, refactorización con `BigDecimal`, validaciones de retiros y VB6 a Java | Primero la red, después el cambio |
 | 3 · Probar y asegurar | Casos de prueba desde una historia de usuario, pruebas de API, inyección SQL corregida, skill de pruebas, modo QA y cobertura | La prueba es el contrato |
 
-Hasta aquí, cada uno trabajó solo y en su máquina. Hoy el cambio sale de tu rama y llega a producción
-**como lo hace un equipo**: se revisa, se integra con *pull request*, pasa por un *pipeline* que ejecuta
-las pruebas en cada cambio y se libera a `master`. En el camino ves cómo delegarle a Bob una tarea
-grande sin perder el control y cómo cuidar el consumo y la trazabilidad del equipo. Cierras con la
-**evaluación práctica**.
+Al final de la sesión 3 le **delegamos** a Bob una tarea completa: el flujo de pruebas unitarias del
+paquete de Java Modernization. Bob armó una estrategia, escribió las pruebas y llevó la cobertura mucho
+más lejos que nuestro taller. Hoy partimos de ese resultado y respondemos tres preguntas:
+
+1. **Delegación:** ¿cómo se le delega a Bob una tarea grande sin perder el control?
+2. **DevOps con Git:** ¿cómo entra ese trabajo al flujo del equipo (revisión, *pull request*, *pipeline*)?
+3. **Escalabilidad:** ¿cómo se lleva esto de una persona a 20, y de una maqueta a sus proyectos reales?
+
+Cierras con la **evaluación práctica**.
 
 > **Los prompts son referenciales.** Puedes copiarlos o escribir el pedido con tus propias palabras. Bob
 > no responde siempre igual: lo que importa es cumplir el **criterio de éxito** de cada paso.
@@ -23,12 +27,11 @@ grande sin perder el control y cómo cuidar el consumo y la trazabilidad del equ
 
 | Bloque | Tiempo | Qué se ve |
 |---|---|---|
-| 00 · Retomar tu proyecto | 10 min | Recorrido de las 3 sesiones, tu carpeta del Lab 03 y el lab de hoy |
-| 01 · Revisar e integrar la rama de ayer | 10 min | `/review` y *merge* a `develop` (quedó pendiente en la sesión 3) |
-| 02 · Delegar una tarea grande | 20 min | Modo Plan → plan revisado → modo Agent con lista de tareas |
-| 03 · De `develop` a producción | 20 min | Plantilla de *pull request*, rama `release`, *pipeline* de integración continua |
-| 04 · Gobierno: consumo y trazabilidad | 10 min | Bobcoins, Bobalytics, permisos y lo que queda registrado |
-| Cierre del taller | 10 min | Qué se llevan y cómo sigue el acompañamiento |
+| 00 · Retomar y la comparativa de ayer | 10 min | Tu carpeta del Lab 03, prueba de Maven y el antes y después de la cobertura |
+| 01 · Delegación | 25 min | Un flujo del paquete de Java (actualización de versión) y el modo Plan para tus propias tareas |
+| 02 · DevOps con Git | 25 min | `/review`, mensaje de commit, *pull request* y *pipeline* de integración continua |
+| 03 · Escalabilidad | 15 min | El estándar del equipo en el repositorio, proyectos grandes, Bob en el *pipeline* y gobierno |
+| Cierre del taller | 5 min | Qué se llevan y cómo sigue el acompañamiento |
 | **Evaluación práctica** | **30 min** | Ejercicio individual en Bob + preguntas |
 | Consultas | 10 min | Dudas finales |
 
@@ -41,7 +44,7 @@ Los pasos marcados como **Demostración del instructor** los ves en la pantalla 
 
 ---
 
-## 00 · Retomar tu proyecto (10 min)
+## 00 · Retomar y la comparativa de ayer (10 min)
 
 ### 0.1 Copia el lab de hoy en tu carpeta de la sesión 3
 
@@ -51,8 +54,7 @@ El material de hoy trae solo la carpeta `labs/lab-04-devops`. Cópiala dentro de
 Abre `taller-bob-3` en Bob (**File → Open Folder**).
 
 > **Si no tienes tu carpeta de la sesión 3:** descomprime de nuevo el ZIP de la sesión 3 en una carpeta
-> nueva, copia ahí `labs/lab-04-devops` y haz el paso 0.2 del Lab 03 (Git con ramas). El bloque 01 te
-> va a mostrar pocos cambios, y está bien: sigue con el 02.
+> nueva, copia ahí `labs/lab-04-devops` y haz el paso 0.2 del Lab 03 (Git con ramas).
 
 ### 0.2 Dónde quedaste
 
@@ -61,7 +63,6 @@ Abre `taller-bob-3` en Bob (**File → Open Folder**).
 ```powershell
 git status
 git branch
-git log --oneline --graph --all -10
 ```
 
 **Criterio de éxito:** ves las ramas `master`, `develop` y `feature/pruebas-retiros`, y estás en
@@ -73,9 +74,8 @@ git add .
 git commit -m "Avance de la sesion 3"
 ```
 
-> **Si te falla:** si Bob o la maqueta muestran el skill o el modo QA de ayer como inexistentes,
-> reinicia Bob (**Developer: Reload Window** en la paleta de comandos): los skills y modos nuevos se
-> cargan al iniciar.
+> **Si te falla:** si Bob no reconoce el skill o el modo QA de ayer, reinicia Bob (**Developer: Reload
+> Window** en la paleta de comandos): los skills y modos nuevos se cargan al iniciar.
 
 ### 0.3 Prueba rápida de Maven (2 min)
 
@@ -96,60 +96,52 @@ instructor ahora:** es la salida a internet de tu red. Maven tiene que usar el p
 el plugin de JaCoCo (`jacoco-maven-plugin`), tu Nexus no lo tiene: quita ese plugin del `app/pom.xml`
 y vuelve a ejecutar.
 
----
+### 0.4 La comparativa: lo que hizo Bob cuando le delegamos (Demostración del instructor)
 
-## 01 · Revisar e integrar la rama de ayer (10 min)
+| | Pruebas | Cobertura (JaCoCo) |
+|---|---|---|
+| Taller de la sesión 3 (pruebas guiadas por nosotros, paso a paso) | 20 | aprox. 57 % |
+| Flujo de pruebas unitarias del paquete de Java (delegado a Bob) | 118 | aprox. 97 % |
 
-En su flujo, un cambio entra a `develop` con un *pull request* que revisa otra persona. Bob hace una
-primera revisión antes, para que quien revisa reciba un cambio más limpio.
-
-### 1.1 Revisión con `/review`
-
-**Dónde:** Chat de Bob
-
-1. Escribe `/review` en el chat (o abre el panel de revisión).
-2. En el desplegable de ramas, elige **`develop`** para comparar contra tu rama actual.
-3. Haz clic en **Iniciar revisión**.
-
-> **No hace falta GitHub ni publicar la rama.** `/review` compara ramas locales. Si el panel de Git te
-> ofrece **Publish Branch** o iniciar sesión en GitHub, ignóralo: GitHub solo se pide para validar contra
-> un *issue*. Bob también trabaja con ramas remotas de GitLab o de su servidor de repositorios.
-
-**Criterio de éxito:** ves el resultado en **Bob Findings**. Para cada hallazgo decide: si tiene sentido,
-**Corregir con Bob**; si no aplica, **Descartar**. El criterio final es tuyo, como en un *pull request*.
-
-### 1.2 Integrar a `develop`
-
-**Dónde:** Terminal
-
-```powershell
-git add .
-git commit -m "Ajustes de la revision"
-git checkout develop
-git merge --no-ff feature/pruebas-retiros -m "Integra pruebas y validaciones de retiros"
-git log --oneline --graph -8
-```
-
-Si no hubo ajustes después de la revisión, el primer `git commit` dice `nothing to commit`: es normal.
-
-**Criterio de éxito:** el `git log` muestra `feature/pruebas-retiros` integrada en `develop`.
+Lo importante no es solo el número: **antes de escribir una sola prueba, Bob armó una estrategia**
+(`UNITTEST.md`: qué clases probar, en qué orden y con qué criterio), trabajó en una rama propia, hizo
+commits por etapa y midió el resultado. Eso es delegar bien: **plan → aprobación → ejecución →
+verificación**. Es el patrón de toda la sesión de hoy.
 
 ---
 
-## 02 · Delegar una tarea grande (20 min)
+## 01 · Delegación (25 min)
 
-Hasta ahora le pedimos a Bob cambios acotados. Con una funcionalidad completa, un pedido vago hace que
-Bob llene los vacíos con sus propias suposiciones. La forma segura de delegar es en dos tiempos:
-**primero un plan que revisas, después la ejecución**.
+### 1.1 Un flujo del paquete de Java: actualizar la versión de Java (Demostración del instructor)
 
-### 2.1 Nueva rama para la funcionalidad
+El paquete de Java Modernization trae flujos de trabajo para desafíos concretos: actualización de Java,
+migración a Liberty, modernización de interfaz, generación de pruebas unitarias y remediación de
+vulnerabilidades en dependencias. Ayer vimos el de pruebas. Hoy, el que más se parece a su realidad:
+**subir de versión de Java** (ustedes trabajan con Java 17 y tienen microservicios en versiones más
+antiguas).
 
-```powershell
-git checkout develop
-git checkout -b feature/transferencias
-```
+El instructor inicia el flujo (**Start workflow → actualización de Java**) para llevar la maqueta de
+Java 17 a Java 21. Observa:
 
-### 2.2 El plan
+- **Bob pregunta antes de actuar:** versión de destino, rama, alcance. Funciona como un consultor que te
+  guía con un formulario.
+- **Analiza y planifica:** qué dependencias, plugins y código hay que cambiar, antes de tocar nada.
+- **Ejecuta con ciclos de corrección:** cambia, compila, ejecuta las pruebas y, si algo falla, corrige y
+  vuelve a validar.
+- **La red de pruebas trabaja para ti:** las pruebas que escribimos en las sesiones 2 y 3 son las que
+  le dicen a Bob si la actualización rompió algo.
+
+> **Antes de usar un flujo del paquete en un proyecto real:** el proyecto debe compilar, Git debe estar
+> limpio, conviene una rama dedicada y la versión de Java de destino instalada. El flujo necesita salida
+> a la red para descargar dependencias (en su caso, a través de su Nexus).
+>
+> **Desafío:** si tienes Java 21 instalado y tiempo, inicia el mismo flujo en tu carpeta, en una rama
+> nueva (`git checkout -b java-21`).
+
+### 1.2 Delegar tus propias tareas: primero el plan
+
+Los flujos del paquete ya traen el plan incorporado. Para una tarea propia, el plan lo pides tú en
+**modo Plan**. Sin plan, Bob llena los vacíos con sus propias suposiciones.
 
 **Dónde:** Tarea nueva · Modo **Plan**
 
@@ -175,47 +167,60 @@ misma cuenta origen y destino, y monto inválido; y todas las pruebas del proyec
 Arma el plan con los archivos que vas a tocar y los pasos en orden. No escribas código todavía.
 ```
 
-**Criterio de éxito:** Bob entrega un plan en Markdown con alcance, archivos y pasos. **Léelo antes de
-seguir.** Si algo no te convence (por ejemplo, duplica una validación o propone tocar la interfaz),
-corrígelo en el mismo chat: cambiar un plan cuesta menos que cambiar código.
+**Criterio de éxito:** Bob entrega un plan con alcance, archivos y pasos. **Léelo.** Si algo no te
+convence (por ejemplo, duplica una validación o propone tocar la interfaz), corrígelo en el mismo chat:
+cambiar un plan cuesta menos que cambiar código.
 
-### 2.3 La ejecución (Demostración del instructor)
+> Hoy no lo ejecutamos, para cuidar tiempo y Bobcoins. Ejecutarlo es cambiar a modo **Agent** y
+> pedirle que implemente el plan.
 
-El instructor aprueba el plan y deja que Bob lo implemente en **modo Agent**. Observa:
+### 1.3 Delegar con control
 
-- **La lista de tareas (Todo):** Bob sigue el plan paso a paso y marca lo que va terminando.
-- **Subtareas y subagentes:** para trabajo grande, Bob puede abrir una subtarea (un hilo propio que ves
+- **Aprobaciones:** cada edición o comando pide permiso. El botón **Permisos** permite aprobar
+  automáticamente ciertos tipos de acción: leer o actualizar la lista de tareas es de bajo riesgo;
+  **editar archivos y ejecutar comandos son de riesgo alto**.
+- **Subtareas y subagentes:** en trabajos grandes, Bob puede abrir una subtarea (un hilo propio que ves
   en pantalla) o lanzar un subagente que explora el código aparte y le devuelve solo un resumen. Te pide
   aprobación antes de lanzarlo.
-- **Las aprobaciones:** cada edición o comando pide permiso. El botón **Permisos** permite aprobar
-  automáticamente ciertos tipos de acción; leer o actualizar la lista de tareas es de bajo riesgo,
-  **editar y ejecutar comandos son de riesgo alto**. En un proyecto real, aprobar todo automáticamente
-  no es una buena práctica.
-- **El rollback:** si Bob toma un camino que no querías, el botón de rollback sobre tu mensaje devuelve
-  los archivos al estado anterior a ese paso.
-
-> **Desafío:** si te sobran Bobcoins y tiempo, aprueba tu plan y deja que Bob lo implemente en tu
-> rama. Al final pídele que ejecute todas las pruebas.
-
-Guarda el avance (aunque solo tengas el plan):
-
-```powershell
-git add .
-git commit -m "Plan de transferencias entre cuentas"
-```
+- **Rollback:** si Bob toma un camino que no querías, el botón de rollback sobre tu mensaje devuelve los
+  archivos al estado anterior a ese paso.
 
 ---
 
-## 03 · De `develop` a producción (20 min)
+## 02 · DevOps con Git (25 min)
 
-Su flujo es GitFlow con *pull requests*: `feature` → `develop` → `release` (QA) → `master`. Lo que falta
-para que ese flujo sea confiable es que **las pruebas se ejecuten solas en cada cambio**, no solo en la
-máquina de quien programó. Eso es un *pipeline* de integración continua (CI).
+Su flujo es GitFlow con *pull requests* sobre Bitbucket. Hoy no tienen integración continua: las pruebas
+se ejecutan a mano. En este bloque, la rama de ayer (`feature/pruebas-retiros`) llega a `develop` como lo
+haría en su flujo, con Bob ayudando en cada paso.
 
-### 3.1 Plantilla de *pull request*
+### 2.1 Revisión previa al *pull request* con `/review`
 
-Bob genera la descripción de un *pull request* a partir de tus cambios, y si el proyecto tiene una
-plantilla, la usa. Una plantilla hace que todos los PR del equipo traigan la misma información.
+**Dónde:** Chat de Bob
+
+1. Escribe `/review` en el chat (o abre el panel de revisión).
+2. En el desplegable de ramas, elige **`develop`** para comparar contra tu rama actual.
+3. Haz clic en **Iniciar revisión**.
+
+> **No hace falta GitHub ni publicar la rama.** `/review` compara ramas locales. Si el panel de Git te
+> ofrece **Publish Branch** o iniciar sesión en GitHub, ignóralo: GitHub solo se pide para validar contra
+> un *issue*. Bob también compara ramas remotas.
+
+**Criterio de éxito:** ves el resultado en **Bob Findings**. Para cada hallazgo decide: si tiene sentido,
+**Corregir con Bob**; si no aplica, **Descartar**. El criterio final es tuyo.
+
+### 2.2 Mensaje de commit con Bob
+
+1. En el panel de Git (**Control de código fuente**), agrega los cambios (**+**).
+2. Haz clic en el ícono de destello junto al cuadro del mensaje: Bob propone un mensaje a partir de tus
+   cambios, tu rama y tu historial.
+3. Revisa, ajusta si hace falta y haz **Commit**.
+
+Si no hubo cambios después de la revisión, no hay nada que confirmar: sigue con el 2.3.
+
+### 2.3 Plantilla y descripción del *pull request*
+
+Si el proyecto tiene una plantilla de *pull request*, Bob la usa. Una plantilla hace que todos los PR del
+equipo traigan la misma información.
 
 **Dónde:** Chat de Bob · Modo Agent
 
@@ -226,7 +231,7 @@ mvnw test), riesgos y checklist (pruebas en verde, sin datos sensibles, reglas d
 Corto: que se llene en 2 minutos.
 ```
 
-Después pídele la descripción del PR de tu rama:
+Después:
 
 ```text
 Escribe la descripción del pull request de la rama feature/pruebas-retiros hacia develop,
@@ -236,22 +241,11 @@ usando docs/pull_request_template.md. Básate en los commits y en el diff de esa
 **Criterio de éxito:** tienes la plantilla y una descripción de PR lista para pegar en su servidor de
 repositorios.
 
-> En un repositorio con remoto, `/create-pull-request` (o el ícono de PR del panel de Git) crea el PR
+> Con un repositorio remoto, `/create-pull-request` (o el ícono de PR del panel de Git) crea el PR
 > directamente: Bob elige la rama base, genera título y descripción con la plantilla y te devuelve el
 > enlace. Requiere acceso de *push* al repositorio remoto.
 
-### 3.2 Mensajes de commit con Bob
-
-Guarda la plantilla con un mensaje generado por Bob:
-
-1. En el panel de Git (**Control de código fuente**), agrega los cambios (**+**).
-2. Haz clic en el ícono de destello junto al cuadro del mensaje: Bob propone un mensaje a partir de tus
-   cambios, tu rama y tu historial.
-3. Revisa, ajusta si hace falta y haz **Commit**.
-
-**Criterio de éxito:** `git log --oneline -3` muestra el commit con el mensaje que propuso Bob.
-
-### 3.3 El *pipeline*
+### 2.4 El *pipeline* de integración continua
 
 **Dónde:** Chat de Bob · Modo Agent
 
@@ -265,9 +259,8 @@ Crea un Jenkinsfile en la raíz del repositorio para integración continua de ap
 No lo ejecutes: solo créalo y explícame cada etapa en 5 líneas.
 ```
 
-> Usamos Jenkins como ejemplo porque es lo más común con Bitbucket en servidores propios. Si su
-> Bitbucket es en la nube, pídele lo mismo como `bitbucket-pipelines.yml`; si usan otra herramienta,
-> nómbrala en el prompt. Bob conoce los formatos más usados.
+> Usamos Jenkins como ejemplo. Si su Bitbucket es en la nube, pídele lo mismo como
+> `bitbucket-pipelines.yml`; si usan otra herramienta, nómbrala en el prompt.
 
 Ahora ejecuta en tu máquina **lo mismo que va a ejecutar el *pipeline***:
 
@@ -282,69 +275,82 @@ cd ..
 **Criterio de éxito:** `BUILD SUCCESS` y el reporte de cobertura en `app/target/site/jacoco/index.html`.
 Si algo falla aquí, también fallaría en el *pipeline*: mejor enterarse antes.
 
-### 3.4 La liberación (GitFlow)
+### 2.5 Integrar
 
 ```powershell
 git add .
-git commit -m "Pipeline de integracion continua"
+git commit -m "Plantilla de PR y pipeline de integracion continua"
 git checkout develop
-git merge --no-ff feature/transferencias -m "Integra plantilla de PR y pipeline"
-git checkout -b release/1.0
-git checkout master
-git merge --no-ff release/1.0 -m "Release 1.0"
-git tag v1.0
-git checkout develop
-git merge --no-ff master -m "Sincroniza develop con la release 1.0"
-git log --oneline --graph --all -12
+git merge --no-ff feature/pruebas-retiros -m "Integra pruebas y validaciones de retiros"
+git log --oneline --graph -8
 ```
 
-**Criterio de éxito:** el gráfico muestra `feature` → `develop` → `release/1.0` → `master`, con la
-etiqueta `v1.0`. En su flujo real, cada uno de esos *merge* es un *pull request* aprobado y el
-*pipeline* corre en cada uno.
+**Criterio de éxito:** la rama aparece integrada en `develop`. En su flujo real, este *merge* es el
+*pull request* aprobado, y el *pipeline* corre antes de aprobarlo.
 
 ---
 
-## 04 · Gobierno: consumo y trazabilidad (10 min)
+## 03 · Escalabilidad (15 min)
 
-**Demostración del instructor**
+**Demostración del instructor.** De una persona a 20, y de una maqueta a sus proyectos.
 
-Cuando 20 personas usan Bob, aparecen dos preguntas: cuánto se está consumiendo y qué quedó registrado.
+### 3.1 El estándar del equipo viaja en el repositorio
 
-### 4.1 Consumo
+**Dónde:** Terminal
 
-- **Medidor:** el ícono de la esquina superior derecha del panel de Bob muestra tu consumo actual. El
-  detalle está en **Configuración → General**.
-- **Bobalytics** (plan Enterprise, lo ve el administrador en `bob.ibm.com` → **Admin** → **Bobalytics**):
-  tasa de adopción del equipo, *Bob factor* (porcentaje de las líneas de código confirmadas que escribió
-  Bob) y gasto de Bobcoins por equipo y por período.
-- **Lo que ahorra consumo** (lo vieron en el taller):
-  - Contexto preciso con menciones `@` en vez de "revisa todo el proyecto".
-  - Reglas que evitan reintentos inútiles, como `03-maven-red.md`.
-  - `.bobignore` para que Bob no lea lo que no hace falta.
-  - El modo correcto para cada tarea: Ask no edita y Plan no ejecuta.
-- **En automatización:** Bob Shell se puede ejecutar sin interacción (`bob run`) dentro de un *pipeline*,
-  con tope de costo y de turnos (`--max-cost`, `--max-turns`). Necesita una clave API.
+```powershell
+git ls-files .bob .bobignore
+```
 
-### 4.2 Trazabilidad y control
+Todo lo que configuramos en el taller es un archivo del proyecto:
 
-- **Git es el registro:** cada cambio queda en un commit con su mensaje y en un *pull request* con su
-  descripción y su revisión. Por eso hoy los generamos con Bob, pero los revisa y los aprueba una persona.
-- **En la tarea de Bob** ves qué archivos cambió en cada paso (**Archivos modificados**), y puedes
-  volver atrás con el rollback.
-- **Políticas de grupo:** el área de TI puede fijar, con directivas de grupo de Windows (GPO), qué
-  acciones de Bob **no** se pueden aprobar automáticamente (por ejemplo, ejecutar comandos) y cómo se
-  actualiza la herramienta.
+| Archivo | Qué estandariza |
+|---|---|
+| `.bob/rules/` | Lo que Bob sigue siempre: idioma, convenciones, pruebas, la red de Maven |
+| `.bob/skills/` | Formas de trabajar que se activan cuando hacen falta (el skill de pruebas de API) |
+| `.bob/custom_modes.yaml` | Modos del proyecto, como el modo QA |
+| `.bobignore` | Lo que Bob no debe leer |
+
+Si estos archivos se suben a su Bitbucket, **cada persona que clona el repositorio trabaja con el mismo
+estándar** sin configurar nada. Lo personal va en la configuración global (`%USERPROFILE%\.bob\`): sus
+propios skills y modos, para todos sus proyectos.
+
+### 3.2 Proyectos grandes
+
+En un proyecto real, Bob no puede leer todo a la vez, y no conviene que lo intente:
+
+- **Contexto preciso:** menciona con `@` los archivos o carpetas que importan.
+- **`.bobignore`:** excluye artefactos de build, dependencias y datos que no aportan.
+- **Subagentes de exploración:** Bob puede mandar un subagente a recorrer una parte del código y quedarse
+  solo con el resumen.
+- **Una tarea por objetivo:** tareas cortas y enfocadas rinden más que una conversación eterna.
+
+### 3.3 Bob dentro del *pipeline*
+
+Bob Shell se puede ejecutar sin interacción (`bob run`) dentro de un *pipeline*: por ejemplo, para revisar
+cada cambio o resumir un error de build. Se le pone tope de costo y de turnos (`--max-cost`,
+`--max-turns`) y usa una clave API (`BOB_API_KEY`) en lugar del inicio de sesión de una persona.
+
+### 3.4 Gobierno: consumo y trazabilidad
+
+- **Consumo:** el medidor del panel de Bob muestra tu consumo; **Bobalytics** (el administrador, en
+  `bob.ibm.com` → **Admin**) muestra adopción por equipo, *Bob factor* (porcentaje de las líneas
+  confirmadas que escribió Bob) y gasto de Bobcoins por período.
+- **Trazabilidad:** el registro de lo que se cambió está en Git: commits y *pull requests* que Bob ayuda
+  a redactar y una persona aprueba. En cada tarea de Bob ves los **Archivos modificados**.
+- **Control:** con políticas de grupo de Windows, TI puede impedir que ciertas acciones de Bob se aprueben
+  automáticamente (por ejemplo, ejecutar comandos) y controlar sus actualizaciones.
 
 ---
 
-## Cierre del taller (10 min)
+## Cierre del taller (5 min)
 
 | Sesión | Lo que ya sabes hacer con Bob |
 |---|---|
 | 1 | Entender y documentar código que no escribiste; pedir bien (prompt engineering); fijar reglas del proyecto |
 | 2 | Cambiar código heredado sin romperlo: red de pruebas, refactorización y traducción de VB6 a Java |
 | 3 | Pasar de historia de usuario a pruebas automatizadas; encontrar y corregir una vulnerabilidad; estandarizar con skills y modos |
-| 4 | Integrar como equipo: revisión, *pull request*, *pipeline* y liberación; delegar con plan; cuidar consumo y trazabilidad |
+| 4 | Delegar con plan (y con los flujos del paquete de Java); llevar el cambio al flujo del equipo con revisión, PR y *pipeline*; escalar el estándar y cuidar el consumo |
 
 **Lo que sigue: 4 semanas de acompañamiento**, para aplicar lo mismo sobre sus proyectos reales. Las
 consultas se canalizan con su coordinador.
@@ -356,8 +362,8 @@ consultas se canalizan con su coordinador.
 El instructor comparte el enlace en el chat de Teams. Tiene dos partes:
 
 1. **Ejercicio en Bob (20 min):** una regla de negocio nueva sobre la maqueta, con el mismo flujo de la
-   sesión 3: casos de prueba, pruebas de API, corrección del código y todas las pruebas en verde.
-2. **Preguntas (10 min):** opción múltiple sobre lo visto en las 4 sesiones.
+   sesión 3: casos de prueba, pruebas de API, corrección del código y pruebas en verde.
+2. **Preguntas (10 min):** opción única sobre lo visto en las 4 sesiones.
 
 Trabaja en tu carpeta de hoy, en una rama nueva. Es individual.
 
@@ -365,18 +371,19 @@ Trabaja en tu carpeta de hoy, en una rama nueva. Es individual.
 
 ## Al completar el lab
 
-- [ ] Revisaste tu rama con `/review` y la integraste a `develop`.
-- [ ] Delegaste una funcionalidad con un plan que revisaste antes de ejecutar.
-- [ ] Creaste una plantilla de *pull request* y generaste la descripción y el mensaje de commit con Bob.
+- [ ] Entiendes qué hizo el flujo de pruebas del paquete de Java y por qué es delegar bien.
+- [ ] Viste un flujo de actualización de Java y pediste un plan antes de delegar una tarea propia.
+- [ ] Revisaste tu rama con `/review`, generaste el mensaje de commit y la descripción del PR con Bob.
 - [ ] Tienes un *pipeline* que ejecuta las pruebas y ejecutaste localmente lo mismo que él.
-- [ ] Llevaste un cambio de `feature` a `master` con GitFlow.
-- [ ] Sabes dónde ver el consumo y qué queda registrado.
+- [ ] Sabes qué archivos llevan el estándar del equipo y dónde ver el consumo.
 
 ## Buenas prácticas
 
 - **Delegar es planificar:** cuanto más grande la tarea, más importa revisar el plan antes de ejecutar.
-- **Aprobación automática, con criterio:** lectura y lista de tareas, sí; editar y ejecutar, en local y
-  con cuidado.
+- **Las pruebas habilitan la delegación:** sin una red de pruebas, no hay forma de saber si lo que hizo
+  Bob (o una actualización de versión) rompió algo.
+- **Aprobación automática, con criterio:** lectura y lista de tareas, sí; editar y ejecutar, con cuidado.
 - **El *pipeline* manda:** si una prueba falla en CI, el cambio no entra, aunque en tu máquina funcione.
+- **El estándar se versiona:** reglas, skills y modos van en el repositorio, como el código.
 - **Bob propone, una persona aprueba:** mensajes, descripciones de PR y revisiones de Bob ahorran tiempo,
   pero la responsabilidad del cambio es del equipo.
