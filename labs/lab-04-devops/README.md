@@ -38,7 +38,7 @@ Cierras con la **evaluación práctica**.
 Los pasos marcados como **Demostración del instructor** los ves en la pantalla compartida. Los
 **Desafíos** son opcionales, para quien termine antes.
 
-**Hoy necesitas Java 17 o 21, Git y la carpeta con la que trabajaste en el Lab 03** (`taller-bob-3`).
+**Hoy necesitas Java 17 o 21, Git y el ZIP de hoy** (`taller-bob-4`).
 
 **Consumo:** al final de cada tarea, anota los Bobcoins que muestra el chat de Bob.
 
@@ -46,36 +46,38 @@ Los pasos marcados como **Demostración del instructor** los ves en la pantalla 
 
 ## 00 · Retomar y la comparativa de ayer (10 min)
 
-### 0.1 Copia el lab de hoy en tu carpeta de la sesión 3
+### 0.1 El proyecto de hoy: todos desde el mismo punto
 
-El material de hoy trae solo la carpeta `labs/lab-04-devops`. Cópiala dentro de `labs/` de tu carpeta
-`taller-bob-3`, **sin reemplazar nada más**: así conservas tus ramas y tus cambios de ayer.
+Descomprime el ZIP de hoy en una carpeta **nueva** (`taller-bob-4`) y ábrela en Bob (**File → Open Folder**).
+Trae el proyecto con Git ya armado y **el estado final de la sesión 3**, igual para todos:
 
-Abre `taller-bob-3` en Bob (**File → Open Folder**).
+| Rama | Qué tiene |
+|---|---|
+| `master` y `develop` | El material base del taller |
+| `feature/pruebas-retiros` | Lo que construimos en la sesión 3: pruebas de API de retiros, validaciones con un manejador global de errores, búsqueda con consulta parametrizada, el skill `pruebas-api` y el modo QA |
 
-> **Si no tienes tu carpeta de la sesión 3:** descomprime de nuevo el ZIP de la sesión 3 en una carpeta
-> nueva, copia ahí `labs/lab-04-devops` y haz el paso 0.2 del Lab 03 (Git con ramas).
+Tu carpeta de la sesión 3 no se toca: queda como estaba, con tu propio trabajo.
 
-### 0.2 Dónde quedaste
+> **Si prefieres seguir con tu propia carpeta** (`taller-bob-3`), copia en ella solo `labs/lab-04-devops` y
+> continúa desde el 0.2. Para la evaluación, usa la carpeta de hoy: así todos parten igual.
+
+### 0.2 Dónde estás
 
 **Dónde:** Terminal de Bob, en la raíz de la carpeta
 
 ```powershell
 git status
-git branch
+git log --oneline --graph --all
 ```
 
-**Criterio de éxito:** ves las ramas `master`, `develop` y `feature/pruebas-retiros`, y estás en
-`feature/pruebas-retiros` (si no, `git checkout feature/pruebas-retiros`). Si `git status` muestra cambios
-sin guardar, guárdalos:
+**Criterio de éxito:** estás en `feature/pruebas-retiros`, sin cambios pendientes, y ves los 4 commits de la
+sesión 3 sobre el material base.
 
-```powershell
-git add .
-git commit -m "Avance de la sesion 3"
-```
-
-> **Si te falla:** si Bob no reconoce el skill o el modo QA de ayer, reinicia Bob (**Developer: Reload
-> Window** en la paleta de comandos): los skills y modos nuevos se cargan al iniciar.
+> **Si te falla:**
+> - Bob no muestra el skill o el modo QA: reinicia Bob (**Developer: Reload Window** en la paleta de
+>   comandos); los skills y modos se cargan al iniciar.
+> - Al hacer tu primer commit, `Please tell me who you are`: configura tu nombre solo para esta carpeta con
+>   `git config user.name "Tu Nombre"` y `git config user.email "tu.correo@empresa.com"`.
 
 ### 0.3 Prueba rápida de Maven (2 min)
 
@@ -90,7 +92,7 @@ cd app
 cd ..
 ```
 
-**Criterio de éxito:** `BUILD SUCCESS`. **Si se queda descargando o da `Connect timed out`, avisa al
+**Criterio de éxito:** `BUILD SUCCESS` con `Tests run: 20, Failures: 0`. **Si se queda descargando o da `Connect timed out`, avisa al
 instructor ahora:** es la salida a internet de tu red. Maven tiene que usar el proxy (Nexus) de tu
 `settings.xml`; la regla `.bob/rules/03-maven-red.md` le explica a Bob cómo revisarlo. Si falla solo por
 el plugin de JaCoCo (`jacoco-maven-plugin`), tu Nexus no lo tiene: quita ese plugin del `app/pom.xml`
@@ -190,7 +192,7 @@ cambiar un plan cuesta menos que cambiar código.
 ## 02 · DevOps con Git (25 min)
 
 Su flujo es GitFlow con *pull requests* sobre Bitbucket. Hoy no tienen integración continua: las pruebas
-se ejecutan a mano. En este bloque, la rama de ayer (`feature/pruebas-retiros`) llega a `develop` como lo
+se ejecutan a mano. En este bloque, la rama de la sesión 3 (`feature/pruebas-retiros`) llega a `develop` como lo
 haría en su flujo, con Bob ayudando en cada paso.
 
 ### 2.1 Revisión previa al *pull request* con `/review`
@@ -366,7 +368,7 @@ El instructor comparte el enlace en el chat de Teams. Tiene dos partes:
    sesión 3: casos de prueba, pruebas de API, corrección del código y pruebas en verde.
 2. **Preguntas (10 min):** opción única sobre lo visto en las 4 sesiones.
 
-Trabaja en tu carpeta de hoy, en una rama nueva. Es individual.
+Trabaja en la carpeta de hoy (`taller-bob-4`), en una rama nueva. Es individual.
 
 ---
 
