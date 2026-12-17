@@ -29,7 +29,7 @@ Cierras con la **evaluación práctica**.
 |---|---|---|
 | 00 · Retomar y la comparativa de ayer | 10 min | Tu carpeta del Lab 03, prueba de Maven y el antes y después de la cobertura |
 | 01 · Delegación | 25 min | Un flujo del paquete de Java (actualización de versión) y el modo Plan para tus propias tareas |
-| 02 · DevOps con Git | 25 min | `/review`, mensaje de commit, *pull request* y *pipeline* de integración continua |
+| 02 · DevOps con Git | 25 min | `/review`, mensaje de commit, *pipeline* de integración continua y *pull request* (demostración) |
 | 03 · Escalabilidad | 15 min | El estándar del equipo en el repositorio, proyectos grandes, Bob en el *pipeline* y gobierno |
 | Cierre del taller | 5 min | Qué se llevan y cómo sigue el acompañamiento |
 | **Evaluación práctica** | **30 min** | Ejercicio individual en Bob + preguntas |
@@ -217,7 +217,7 @@ haría en su flujo, con Bob ayudando en cada paso.
 
 Si no hubo cambios después de la revisión, no hay nada que confirmar: sigue con el 2.3.
 
-### 2.3 Plantilla y descripción del *pull request*
+### 2.3 Plantilla y descripción del *pull request* (Demostración del instructor)
 
 Si el proyecto tiene una plantilla de *pull request*, Bob la usa. Una plantilla hace que todos los PR del
 equipo traigan la misma información.
@@ -238,8 +238,8 @@ Escribe la descripción del pull request de la rama feature/pruebas-retiros haci
 usando docs/pull_request_template.md. Básate en los commits y en el diff de esa rama.
 ```
 
-**Criterio de éxito:** tienes la plantilla y una descripción de PR lista para pegar en su servidor de
-repositorios.
+Resultado: una plantilla en el repositorio y una descripción de PR lista para pegar en su servidor de
+repositorios. Puedes repetirlo después en tu carpeta con los mismos prompts.
 
 > Con un repositorio remoto, `/create-pull-request` (o el ícono de PR del panel de Git) crea el PR
 > directamente: Bob elige la rama base, genera título y descripción con la plantilla y te devuelve el
@@ -279,14 +279,15 @@ Si algo falla aquí, también fallaría en el *pipeline*: mejor enterarse antes.
 
 ```powershell
 git add .
-git commit -m "Plantilla de PR y pipeline de integracion continua"
+git commit -m "Pipeline de integracion continua"
 git checkout develop
 git merge --no-ff feature/pruebas-retiros -m "Integra pruebas y validaciones de retiros"
 git log --oneline --graph -8
 ```
 
 **Criterio de éxito:** la rama aparece integrada en `develop`. En su flujo real, este *merge* es el
-*pull request* aprobado, y el *pipeline* corre antes de aprobarlo.
+*pull request* aprobado, y el *pipeline* corre antes de aprobarlo. Después siguen `release` (QA) y
+`master`, cada uno con su propio PR y el *pipeline* corriendo en cada paso.
 
 ---
 
