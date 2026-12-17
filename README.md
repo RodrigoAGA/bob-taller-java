@@ -12,7 +12,7 @@ datos reales de la institución.
 | 1 | **Fundamentos:** entorno de Bob, explicar, documentar y generar código, prompt engineering | [Lab 00](labs/lab-00-preparacion/README.md) · [Lab 01](labs/lab-01-fundamentos/README.md) |
 | 2 | **Refactorización y traducción:** pruebas de caracterización, refactorizar código heredado, corregir la maqueta y traducir VB6 a Java | [Lab 02](labs/lab-02-refactorizacion/README.md) |
 | 3 | **QA:** casos de prueba, pruebas de API con JUnit, revisión de seguridad, `/review`, skills y cobertura | [Lab 03](labs/lab-03-qa/README.md) |
-| 4 | **DevOps:** delegación, Git y *pull requests*, pipeline básico y gobierno del consumo + evaluación | Se publica antes de la sesión |
+| 4 | **DevOps:** delegación, Git y *pull requests*, pipeline básico y gobierno del consumo + evaluación | [Lab 04](labs/lab-04-devops/README.md) |
 
 ## Estructura del repositorio
 
